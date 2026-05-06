@@ -1,0 +1,34 @@
+#pandas>=2.0.0              # Data handling
+#numpy>=1.24.0              # Math operations
+#scikit-learn>=1.3.0        # 3 of the 4 ML models + utilities
+#xgboost>=2.0.0             # The 4th ML model (best for tabular)
+#imbalanced-learn>=0.11.0   # SMOTE for class imbalance
+#shap>=0.43.0               # Explainable AI (why was it fraud?)
+#joblib>=1.3.0              # Save/load trained models
+#streamlit>=1.28.0          # The UI
+#fastapi>=0.110.0
+#uvicorn[standard]>=0.27.0
+
+# Core data & ML
+pandas>=2.0.0
+numpy>=1.24.0
+scikit-learn>=1.3.0
+
+# Boosting models
+xgboost>=2.0.0
+
+# Class imbalance handling
+imbalanced-learn>=0.11.0
+
+# Explainable AI
+shap>=0.43.0
+
+# Model persistence
+joblib>=1.3.0
+
+# Backend API
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+
+# Optional: Streamlit (for the Stage 1 demo - can be removed)
+streamlit>=1.28.0

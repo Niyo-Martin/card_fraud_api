@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Secure Card Payment</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="checkout">
+
+    <nav class="nav">
+        <a href="/" class="nav-brand"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:8px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Card Fraud Detection</a>
+        <div class="nav-links">
+            <a href="/" class="nav-link active"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Checkout</a>
+            <a href="/logs.html" class="nav-link"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Logs</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="main-header"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-5px;margin-right:10px;"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Secure Card Payment</h1>
+        <p class="sub-header">Real-time fraud screening powered by ML</p>
+
+        <div id="test-cards-hint" class="test-cards"></div>
+
+        <div id="checkout-error" class="error-banner hidden"></div>
+
+        <div class="panel">
+            <div class="panel-title">Transaction Details</div>
+
+            <form id="checkout-form" autocomplete="off">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="cardholder_name">Cardholder Name</label>
+                        <input class="form-input" id="cardholder_name" name="cardholder_name"
+                               type="text" placeholder="e.g. Jennifer Banks" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="card_number">Card Number</label>
+                        <input class="form-input" id="card_number" name="card_number"
+                               type="text" placeholder="e.g. 2703186189652095" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="expiry">Expiry (MM/YY)</label>
+                        <input class="form-input" id="expiry" name="expiry"
+                               type="text" placeholder="09/27" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="cvv">CVV</label>
+                        <input class="form-input" id="cvv" name="cvv"
+                               type="password" placeholder="123" maxlength="4">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="amount">Amount ($)</label>
+                        <input class="form-input" id="amount" name="amount"
+                               type="number" min="0.01" step="0.01" value="50.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="category">Category</label>
+                        <select class="form-select" id="category" name="category" required>
+                            <option>Loading…</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Pay Now</button>
+            </form>
+        </div>
+
+        <div id="result-area"></div>
+
+        <p class="footer">Card Fraud Detection — ML-based real-time analysis</p>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>

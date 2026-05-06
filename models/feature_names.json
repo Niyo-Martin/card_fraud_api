@@ -1,0 +1,13 @@
+[
+  "amt",
+  "category_encoded",
+  "hour",
+  "day_of_week",
+  "age",
+  "gender_encoded",
+  "city_pop",
+  "distance_km",
+  "is_night",
+  "is_weekend",
+  "amount_log"
+]
